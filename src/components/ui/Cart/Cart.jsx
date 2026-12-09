@@ -1,57 +1,106 @@
 import './Cart.scss';
+import { Link } from "react-router-dom";
 import { useCart } from "../../../context/CartContext";
 import { Trash } from "lucide-react";
+
+const formatPrice = (value) => `$${Number(value).toLocaleString("es-AR")}`;
 
 const Cart = () => {
   const { items, removeFromCart } = useCart();
 
+  const totalItems = items.reduce((total, item) => total + item.quantity, 0);
+  const subtotal = items.reduce(
+    (total, item) => total + item.product.price * item.quantity,
+    0
+  );
+
+  if (items.length === 0) {
+    return (
+      <div className="cart cart--empty">
+        <h2 className="cart__empty-title">Tu carrito está vacío</h2>
+        <p className="cart__empty-text">
+          Todavía no agregaste productos. Descubrí nuestra colección.
+        </p>
+        <Link to="/productos" className="primary-button cart__empty-button">
+          Ver productos
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="cart">
-      <div>
-        {items.map((item) => (
-          <div key={item.product.id} className="cart-item">
-            <div className="product-image-container">
-              <img src={item.product.image} alt={item.product.name} />
-            </div>
-            <div className="cart-item-data">
-              <span className="product-category">{item.product.category}</span>
-              <h2>{item.product.name}</h2>
-              <ul>
-                <li>Cantidad: {item.quantity}</li>
-                <li>Subtotal: ${item.product.price}</li>
-              </ul>
+      <div className="cart__list">
+        <div className="cart__list-header">
+          <span>Producto</span>
+          <span>{totalItems} {totalItems === 1 ? "artículo" : "artículos"}</span>
+        </div>
 
-              <button className="delete-item-button" onClick={() => removeFromCart(item.product.id)}>
-                <span className="sr-only">Borrar</span>
-                <Trash size={16} color="#B30404" />
+        {items.map((item) => (
+          <article key={item.product.id} className="cart-item">
+            <Link
+              to={`/productos/${item.product.slug}`}
+              className="cart-item__image"
+            >
+              <img src={item.product.image} alt={item.product.name} />
+            </Link>
+
+            <div className="cart-item__info">
+              <span className="cart-item__category">{item.product.category}</span>
+              <h2 className="cart-item__name">
+                <Link to={`/productos/${item.product.slug}`}>{item.product.name}</Link>
+              </h2>
+              <span className="cart-item__unit-price">
+                {formatPrice(item.product.price)} c/u
+              </span>
+              <span className="cart-item__qty">Cantidad: {item.quantity}</span>
+            </div>
+
+            <div className="cart-item__side">
+              <span className="cart-item__total">
+                {formatPrice(item.product.price * item.quantity)}
+              </span>
+              <button
+                type="button"
+                className="cart-item__remove"
+                onClick={() => removeFromCart(item.product.id)}
+              >
+                <Trash size={14} />
+                <span>Eliminar</span>
               </button>
             </div>
-          </div>
+          </article>
         ))}
-        { items.length === 0 && <h2>El carrito está vacío</h2> }
-        {items.length > 0 && <h2>Subtotal: ${items.reduce((total, item) => total + item.product.price * item.quantity, 0)}</h2>}
       </div>
-      { items.length != 0 &&
-        <div className="cart-resume">
-          <h2>Resumen del pedido</h2>
-          <ul>
-            <li><span className="light-text">Subtotal:</span><span>$75</span></li>
-            <li><span className="light-text">Envío:</span><span>Gratuito</span></li>
-            <li className="total-price"><span>Total:</span><span className="total-price-amount">$75</span></li>
-          </ul>
-          <span className="light-text text-xs">IVA incluido</span>
-          <div className="button-container">
-            <button className="primary-button">Finalizar compra</button>
-            <button className="tertiary-button">Seguir comprando</button>
-          </div>
-          <div>
-            <ul className="sell-features">
-              <li className="light-text text-xs">✓ Pago 100% seguro</li>
-              <li className="light-text text-xs">✓ Devolución gratuita 30 días</li>
-            </ul>
 
-          </div> 
-      </div> }
+      <aside className="cart-resume">
+        <h2 className="cart-resume__title">Resumen del pedido</h2>
+        <ul className="cart-resume__rows">
+          <li>
+            <span className="light-text">Subtotal ({totalItems})</span>
+            <span>{formatPrice(subtotal)}</span>
+          </li>
+          <li>
+            <span className="light-text">Envío</span>
+            <span>Gratuito</span>
+          </li>
+          <li className="cart-resume__total">
+            <span>Total</span>
+            <span className="cart-resume__total-amount">{formatPrice(subtotal)}</span>
+          </li>
+        </ul>
+        <span className="light-text text-xs">IVA incluido</span>
+
+        <div className="cart-resume__buttons">
+          <button type="button" className="primary-button">Finalizar compra</button>
+          <Link to="/productos" className="tertiary-button">Seguir comprando</Link>
+        </div>
+
+        <ul className="cart-resume__features">
+          <li>✓ Pago 100% seguro</li>
+          <li>✓ Devolución gratuita 30 días</li>
+        </ul>
+      </aside>
     </div>
   );
 };
