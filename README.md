@@ -13,7 +13,7 @@ E-commerce de cosmética con ingredientes botánicos, hecho con React, Vite y Fi
 ![Sass](https://img.shields.io/badge/Sass-SCSS-CC6699?style=flat-square&logo=sass&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
-[**Ver demo →**](https://TU-PROYECTO.vercel.app) <!-- Reemplazá por la URL real de Vercel -->
+[**Ver demo →**](https://https://aurea-cosmetics-pre-entrega.vercel.app/)
 
 </div>
 
