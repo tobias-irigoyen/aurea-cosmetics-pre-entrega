@@ -25,6 +25,7 @@ import sections from "@/sections/sections.json";
 
 import "@/App.css";
 
+import ScrollToTop from "@/components/ScrollToTop/ScrollToTop";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 function AppContent() {
@@ -103,6 +104,7 @@ function AppContent() {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <AuthProvider>
         <CarritoProvider>
           <AppContent />

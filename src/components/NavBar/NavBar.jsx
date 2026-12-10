@@ -34,17 +34,11 @@ const NavBar = () => {
         <li><Link to="/nosotros">Nosotros</Link></li>
         <li><Link to="/contacto">Contacto</Link></li>
         <li className="mobile-extra">
-          <a href="#"><Search size={20} /> Buscar</a>
-        </li>
-        <li className="mobile-extra">
           <Link to={profilePath}><UserRound size={20} /> {user ? "Mi cuenta" : "Ingresar"}</Link>
         </li>
       </ul>
 
       <div className="navbar-actions">
-        <a href="#" className="desktop-action" aria-label="Buscar">
-          <Search />
-        </a>
         <Link to={profilePath} className="desktop-action profile-link" aria-label={profileLabel}>
           <UserRound />
           {user && <span className="profile-link__name">{firstName}</span>}

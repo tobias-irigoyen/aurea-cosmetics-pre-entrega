@@ -1,7 +1,5 @@
 import './Footer.scss';
 import { Link } from "react-router-dom";
-import Assistant from "@/components/ui/Assistant/Assistant";
-import assistants from "@/data/assistants.json";
 import { useAuth } from "@/context/useAuth";
 const Footer = () => {
   const { isAdmin } = useAuth();
@@ -31,17 +29,6 @@ const Footer = () => {
             {isAdmin && <li><Link to="/admin/productos">Administrar</Link></li>}
           </ul>
         </div>
-        <div className="col assistants-col">
-          <h3>Equipo</h3>
-          <ul>
-              {assistants.map((assistant) => (
-                <li key={assistant.name}>
-                  <Assistant  name={assistant.name} role={assistant.role} email={assistant.email} picture={assistant.picture} />
-                </li>
-                ))}
-          </ul>
-        
-          </div>
         <div className="copyright-bar">
           <span>© 2026  Áurea. Todos los derechos reservados.</span> 
           <ul>
