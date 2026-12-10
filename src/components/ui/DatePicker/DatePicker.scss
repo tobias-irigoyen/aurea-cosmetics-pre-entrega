@@ -1,0 +1,237 @@
+// Selector de fecha con el estilo del sitio (react-day-picker personalizado)
+
+.date-picker {
+  position: relative;
+  width: 100%;
+
+  &__field {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 44px 11px 14px;
+      border: 1px solid #c9c1b5;
+      border-radius: 0;
+      background-color: #ffffff;
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: var(--color-forest);
+        outline: none;
+      }
+    }
+  }
+
+  &--invalid &__field input[type="text"] {
+    border-color: #a12222;
+  }
+
+  &__toggle {
+    position: absolute;
+    right: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--color-dim);
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-forest);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--color-forest);
+    }
+  }
+
+  &__popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 50;
+    padding: 16px 16px 12px;
+    border: 1px solid var(--color-rule);
+    border-radius: 2px;
+    background-color: #ffffff;
+    box-shadow: 0 12px 32px rgb(22 22 14 / 12%);
+    animation: datePickerIn 0.16s ease-out both;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  &__link {
+    padding: 6px 4px;
+    border: none;
+    background: transparent;
+    color: var(--color-forest);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-ink);
+    }
+
+    &--muted {
+      color: var(--color-dim);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  // Personalización de react-day-picker
+  .rdp-root {
+    --rdp-accent-color: var(--color-forest);
+    --rdp-accent-background-color: var(--color-warm);
+    --rdp-day-height: 38px;
+    --rdp-day-width: 38px;
+    --rdp-day_button-height: 34px;
+    --rdp-day_button-width: 34px;
+    --rdp-day_button-border-radius: 2px;
+    --rdp-day_button-border: 1px solid transparent;
+    --rdp-selected-border: 1px solid var(--color-forest);
+    --rdp-today-color: var(--color-ink);
+    --rdp-nav-height: 2.25rem;
+    --rdp-nav_button-height: 2rem;
+    --rdp-nav_button-width: 2rem;
+    --rdp-disabled-opacity: 0.3;
+    --rdp-outside-opacity: 0.45;
+
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  .rdp-month_caption {
+    height: var(--rdp-nav-height);
+    padding-left: 4px;
+  }
+
+  .rdp-caption_label {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 400;
+    text-transform: capitalize;
+  }
+
+  .rdp-chevron {
+    width: 14px;
+    height: 14px;
+    fill: var(--color-dim);
+  }
+
+  .rdp-button_previous,
+  .rdp-button_next {
+    border-radius: 2px;
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-warm);
+
+      .rdp-chevron {
+        fill: var(--color-forest);
+      }
+    }
+  }
+
+  .rdp-weekday {
+    padding: 8px 0 6px;
+    color: var(--color-dim);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 1;
+  }
+
+  .rdp-day_button {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .rdp-day:not(.rdp-disabled):not(.rdp-selected) .rdp-day_button:hover {
+    background-color: var(--color-warm);
+  }
+
+  .rdp-today:not(.rdp-selected) .rdp-day_button {
+    border-color: var(--color-brass);
+    font-weight: 600;
+  }
+
+  .rdp-selected {
+    font-size: 13px;
+    font-weight: 600;
+
+    .rdp-day_button {
+      border-color: var(--color-forest);
+      background-color: var(--color-forest);
+      color: #ffffff;
+    }
+  }
+
+  .rdp-day_button:focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 1px;
+  }
+
+  // En celular el calendario ocupa el ancho del campo
+  @media (max-width: 500px) {
+    &__popover {
+      right: 0;
+      padding: 12px 10px 10px;
+    }
+
+    .rdp-root {
+      --rdp-day-height: 36px;
+      --rdp-day-width: calc((100vw - 132px) / 7);
+      --rdp-day_button-height: 34px;
+      --rdp-day_button-width: 34px;
+    }
+
+    .rdp-months,
+    .rdp-month,
+    .rdp-month_grid {
+      width: 100%;
+      max-width: none;
+    }
+  }
+}
+
+@keyframes datePickerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

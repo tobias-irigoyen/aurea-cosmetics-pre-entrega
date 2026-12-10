@@ -1,5 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
+import { getAuth } from "firebase/auth";
 
 // Los datos se leen del archivo .env (ver .env.example).
 // Nunca subir el .env al repositorio.
@@ -19,6 +20,8 @@ export const isFirebaseConfigured = Boolean(
 const app = isFirebaseConfigured ? initializeApp(firebaseConfig) : null;
 
 export const db = app ? getFirestore(app) : null;
+
+export const auth = app ? getAuth(app) : null;
 
 // Devuelve la base o lanza un error claro si falta la configuración
 export function getDb() {

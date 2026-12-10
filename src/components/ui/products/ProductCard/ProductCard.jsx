@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import "./ProductCard.scss";
 import { useState } from 'react';
-import { useCart } from "@/context/CartContext";
+import { useCarrito } from "@/context/useCarrito";
 import FilledHeart from '@/assets/filled-heart.svg'
 import EmptyHeart from '@/assets/empty-heart.svg'
 
@@ -21,7 +21,7 @@ const ProductCard = ({ product }) => {
 
   const [productQty, setProductQty] = useState(0);
   const [isFav, setFav] = useState(false);
-  const { addToCart } = useCart();
+  const { addToCart } = useCarrito();
 
 const toggleFav = () => {
   setFav(!isFav);

@@ -29,5 +29,17 @@
   "/admin/cupones": {
     "currentSection": "Administración",
     "sectionTitle": "Cupones"
+  },
+  "/login": {
+    "currentSection": "Ingresar",
+    "sectionTitle": "Ingresar"
+  },
+  "/registro": {
+    "currentSection": "Crear cuenta",
+    "sectionTitle": "Crear cuenta"
+  },
+  "/perfil": {
+    "currentSection": "Mi cuenta",
+    "sectionTitle": "Mi cuenta"
   }
 }

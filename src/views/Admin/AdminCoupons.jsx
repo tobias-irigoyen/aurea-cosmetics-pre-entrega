@@ -1,13 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Trash } from "lucide-react";
+import { Trash, Ticket } from "lucide-react";
 import Spinner from "@/components/ui/Spinner/Spinner";
 import Alert from "@/components/ui/Alert/Alert";
+import DatePicker from "@/components/ui/DatePicker/DatePicker";
+import { format, parse } from "date-fns";
 import { createCoupon, deleteCoupon, getCoupons } from "@/services/coupons";
 import "@/components/ui/Forms/ProductForm.scss";
 import "./Admin.scss";
 
 const EMPTY_COUPON = { code: "", discount: "", expiresAt: "" };
+
+// "2026-12-24" -> "24/12/2026"
+const formatExpiry = (value) => format(parse(value, "yyyy-MM-dd", new Date()), "dd/MM/yyyy");
 
 const AdminCoupons = () => {
   const [coupons, setCoupons] = useState([]);
@@ -53,7 +58,8 @@ const AdminCoupons = () => {
     }
 
     if (formData.expiresAt) {
-      const today = new Date().toISOString().slice(0, 10);
+      // Fecha local (toISOString usa UTC y de noche daría el día siguiente)
+      const today = format(new Date(), "yyyy-MM-dd");
       if (formData.expiresAt < today) result.expiresAt = "La fecha de vencimiento no puede ser pasada.";
     }
 
@@ -136,7 +142,18 @@ const AdminCoupons = () => {
 
           <div className={`form-group${errors.expiresAt ? " form-group--error" : ""}`}>
             <label htmlFor="expiresAt">Vence (opcional)</label>
-            <input id="expiresAt" type="date" name="expiresAt" value={formData.expiresAt} onChange={handleChange} />
+            <DatePicker
+              id="expiresAt"
+              name="expiresAt"
+              value={formData.expiresAt}
+              disablePast
+              invalid={Boolean(errors.expiresAt)}
+              onChange={(value) => {
+                setFormData((prev) => ({ ...prev, expiresAt: value }));
+                if (errors.expiresAt) setErrors((prev) => ({ ...prev, expiresAt: undefined }));
+              }}
+              onInvalid={(message) => setErrors((prev) => ({ ...prev, expiresAt: message }))}
+            />
             {errors.expiresAt && <span className="form-group__error">{errors.expiresAt}</span>}
           </div>
 
@@ -147,11 +164,24 @@ const AdminCoupons = () => {
           </div>
         </form>
 
-        <div className="admin-coupons__list">
+        <div className="coupon-panel">
+          <div className="coupon-panel__header">
+            <span>Cupones activos</span>
+            {!loading && <span>{coupons.length}</span>}
+          </div>
+
           {loading ? (
-            <Spinner text="Cargando cupones" />
+            <div className="coupon-panel__state">
+              <Spinner text="Cargando cupones" />
+            </div>
           ) : coupons.length === 0 ? (
-            <p className="admin-empty__text">Todavía no hay cupones.</p>
+            <div className="coupon-panel__state coupon-panel__empty">
+              <span className="coupon-panel__icon" aria-hidden="true">
+                <Ticket size={22} />
+              </span>
+              <h3 className="coupon-panel__empty-title">Todavía no hay cupones</h3>
+              <p className="coupon-panel__empty-text">Creá el primero con el formulario.</p>
+            </div>
           ) : (
             <ul className="coupon-list">
               {coupons.map((coupon) => (
@@ -160,7 +190,7 @@ const AdminCoupons = () => {
                     <span className="coupon-list__code">{coupon.code}</span>
                     <span className="coupon-list__meta">
                       {coupon.discount}% de descuento
-                      {coupon.expiresAt && ` · vence ${new Date(`${coupon.expiresAt}T00:00:00`).toLocaleDateString("es-AR")}`}
+                      {coupon.expiresAt && ` · vence ${formatExpiry(coupon.expiresAt)}`}
                     </span>
                   </div>
                   <button

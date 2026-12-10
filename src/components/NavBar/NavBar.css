@@ -168,3 +168,17 @@
     scroll-behavior: auto;
   }
 }
+
+.navbar .profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navbar .profile-link__name {
+  max-width: 110px;
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

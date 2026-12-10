@@ -2,7 +2,10 @@ import './Footer.scss';
 import { Link } from "react-router-dom";
 import Assistant from "@/components/ui/Assistant/Assistant";
 import assistants from "@/data/assistants.json";
+import { useAuth } from "@/context/useAuth";
 const Footer = () => {
+  const { isAdmin } = useAuth();
+
   return (
     <footer>
       <div className="inner-footer">
@@ -25,7 +28,7 @@ const Footer = () => {
             <li><Link to="/nosotros">Nosotros</Link></li>
             <li><Link to="/">Sostenibilidad</Link></li>
             <li><Link to="/">Prensa</Link></li>
-            <li><Link to="/admin/productos">Administrar</Link></li>
+            {isAdmin && <li><Link to="/admin/productos">Administrar</Link></li>}
           </ul>
         </div>
         <div className="col assistants-col">

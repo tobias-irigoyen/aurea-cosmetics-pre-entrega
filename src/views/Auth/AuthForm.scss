@@ -1,0 +1,64 @@
+// Login y registro: reutiliza los estilos de .product-form
+
+.product-form.auth-form {
+  max-width: 460px;
+
+  .product-form__title {
+    margin-bottom: 8px;
+  }
+
+  .form-group {
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #c9c1b5;
+      border-radius: 0;
+      background-color: #ffffff;
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: var(--color-forest);
+        outline: none;
+      }
+    }
+  }
+
+  .product-form__actions {
+    margin-top: 24px;
+
+    .primary-button {
+      width: 100%;
+    }
+  }
+
+  .alert {
+    margin-bottom: 20px;
+  }
+}
+
+.auth-form {
+  &__intro {
+    margin: 0 0 24px;
+    color: var(--color-dim);
+    font-family: var(--font-sans);
+    font-size: 14px;
+  }
+
+  &__switch {
+    margin: 20px 0 0;
+    color: var(--color-dim);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    text-align: center;
+
+    a {
+      color: var(--color-forest);
+      font-weight: 600;
+    }
+  }
+}

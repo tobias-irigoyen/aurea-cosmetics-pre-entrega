@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { useCart } from "@/context/CartContext";
+import { useCarrito } from "@/context/useCarrito";
 import { getProductBySlug } from "@/services/products";
 import Spinner from "@/components/ui/Spinner/Spinner";
 import Alert from "@/components/ui/Alert/Alert";
@@ -12,7 +12,7 @@ function ProductDetail() {
   // la vista vuelve a "cargando" sin tener que resetear estados en el efecto.
   const [result, setResult] = useState({ slug: null, product: null, error: null });
   const [qtyState, setQtyState] = useState({ slug, qty: 0, added: false });
-  const { addToCart } = useCart();
+  const { addToCart } = useCarrito();
 
   useEffect(() => {
     let active = true;

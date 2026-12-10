@@ -1,12 +1,18 @@
 import './Cart.scss';
 import { Link } from "react-router-dom";
-import { useCart } from "../../../context/CartContext";
-import { Trash } from "lucide-react";
+import { useCarrito } from "@/context/useCarrito";
+import { Trash, Minus, Plus } from "lucide-react";
 
 const formatPrice = (value) => `$${Number(value).toLocaleString("es-AR")}`;
 
 const Cart = () => {
-  const { items, removeFromCart } = useCart();
+  const { items, removeFromCart, updateQuantity, clearCart } = useCarrito();
+
+  const handleClear = () => {
+    if (window.confirm("¿Vaciar el carrito? Se quitan todos los productos.")) {
+      clearCart();
+    }
+  };
 
   const totalItems = items.reduce((total, item) => total + item.quantity, 0);
   const subtotal = items.reduce(
@@ -33,7 +39,13 @@ const Cart = () => {
       <div className="cart__list">
         <div className="cart__list-header">
           <span>Producto</span>
-          <span>{totalItems} {totalItems === 1 ? "artículo" : "artículos"}</span>
+          <div className="cart__list-header-actions">
+            <span>{totalItems} {totalItems === 1 ? "artículo" : "artículos"}</span>
+            <button type="button" className="cart-item__remove" onClick={handleClear}>
+              <Trash size={14} />
+              <span>Vaciar carrito</span>
+            </button>
+          </div>
         </div>
 
         {items.map((item) => (
@@ -53,7 +65,28 @@ const Cart = () => {
               <span className="cart-item__unit-price">
                 {formatPrice(item.product.price)} c/u
               </span>
-              <span className="cart-item__qty">Cantidad: {item.quantity}</span>
+              <div className="cart-item__qty">
+                <span>Cantidad:</span>
+                <button
+                  type="button"
+                  className="cart-item__qty-btn"
+                  aria-label={`Quitar una unidad de ${item.product.name}`}
+                  disabled={item.quantity <= 1}
+                  onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
+                >
+                  <Minus size={12} />
+                </button>
+                <span className="cart-item__qty-value">{item.quantity}</span>
+                <button
+                  type="button"
+                  className="cart-item__qty-btn"
+                  aria-label={`Agregar una unidad de ${item.product.name}`}
+                  disabled={item.quantity >= Number(item.product.stock)}
+                  onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
+                >
+                  <Plus size={12} />
+                </button>
+              </div>
             </div>
 
             <div className="cart-item__side">

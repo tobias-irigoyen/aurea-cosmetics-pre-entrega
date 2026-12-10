@@ -2,14 +2,21 @@ import { useState, useEffect } from "react";
 import "./NavBar.css";
 import { Search, UserRound, ShoppingBag, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { useCart } from "@/context/CartContext";
+import { useCarrito } from "@/context/useCarrito";
+import { useAuth } from "@/context/useAuth";
 
 const NavBar = () => {
-  const { items } = useCart();
+  const { items } = useCarrito();
+  const { user } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
 
   const cartQuantity = items.reduce((total, item) => total + item.quantity, 0);
+
+  // Perfil si hay sesión; si no, al login
+  const profilePath = user ? "/perfil" : "/login";
+  const firstName = user ? (user.displayName || user.email || "").split(/[\s@]/)[0] : "";
+  const profileLabel = user ? `Mi cuenta (${firstName})` : "Ingresar";
   
   useEffect(() => {
     setMenuOpen(false);
@@ -30,7 +37,7 @@ const NavBar = () => {
           <a href="#"><Search size={20} /> Buscar</a>
         </li>
         <li className="mobile-extra">
-          <a href="#"><UserRound size={20} /> Perfil</a>
+          <Link to={profilePath}><UserRound size={20} /> {user ? "Mi cuenta" : "Ingresar"}</Link>
         </li>
       </ul>
 
@@ -38,9 +45,10 @@ const NavBar = () => {
         <a href="#" className="desktop-action" aria-label="Buscar">
           <Search />
         </a>
-        <a href="#" className="desktop-action" aria-label="Perfil">
+        <Link to={profilePath} className="desktop-action profile-link" aria-label={profileLabel}>
           <UserRound />
-        </a>
+          {user && <span className="profile-link__name">{firstName}</span>}
+        </Link>
         <Link to="/carrito-de-compras" className="shopping-bag">
           <ShoppingBag />
           Carrito

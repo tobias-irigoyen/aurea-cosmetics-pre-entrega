@@ -13,7 +13,12 @@ import AdminProducts from "@/views/Admin/AdminProducts";
 import AdminCoupons from "@/views/Admin/AdminCoupons";
 import ProductFormContainer from "@/components/ui/Forms/ProductFormContainer";
 import MainContainer from "@/components/MainContainer/MainContainer";
-import { CartProvider } from "./context/CartContext";
+import Login from "@/views/Auth/Login";
+import Register from "@/views/Auth/Register";
+import Profile from "@/views/Profile/Profile";
+import ProtectedRoute from "@/components/ProtectedRoute/ProtectedRoute";
+import { CarritoProvider } from "@/context/CarritoContext";
+import { AuthProvider } from "@/context/AuthContext";
 import { getProductBySlug } from "@/services/products";
 
 import sections from "@/sections/sections.json";
@@ -79,10 +84,15 @@ function AppContent() {
           <Route path="/nosotros" element={<About />} />
           <Route path="/contacto" element={<Contact />} />
           <Route path="/carrito-de-compras" element={<CartView />} />
-          <Route path="/admin/productos" element={<AdminProducts />} />
-          <Route path="/admin/productos/nuevo" element={<ProductFormContainer />} />
-          <Route path="/admin/productos/editar/:id" element={<ProductFormContainer />} />
-          <Route path="/admin/cupones" element={<AdminCoupons />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Register />} />
+
+          {/* Rutas privadas: /perfil para cualquier usuario logueado, /admin solo para el administrador */}
+          <Route path="/perfil" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+          <Route path="/admin/productos" element={<ProtectedRoute adminOnly><AdminProducts /></ProtectedRoute>} />
+          <Route path="/admin/productos/nuevo" element={<ProtectedRoute adminOnly><ProductFormContainer /></ProtectedRoute>} />
+          <Route path="/admin/productos/editar/:id" element={<ProtectedRoute adminOnly><ProductFormContainer /></ProtectedRoute>} />
+          <Route path="/admin/cupones" element={<ProtectedRoute adminOnly><AdminCoupons /></ProtectedRoute>} />
         </Routes>
       </MainContainer>
       <Footer />
@@ -93,9 +103,11 @@ function AppContent() {
 function App() {
   return (
     <BrowserRouter>
-      <CartProvider>
-        <AppContent />
-      </CartProvider>
+      <AuthProvider>
+        <CarritoProvider>
+          <AppContent />
+        </CarritoProvider>
+      </AuthProvider>
     </BrowserRouter>
   );
 }

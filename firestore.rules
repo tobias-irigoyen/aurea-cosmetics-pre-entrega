@@ -1,0 +1,33 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Único administrador de la tienda
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'admin@aureacosmetics.com';
+    }
+
+    // Catálogo y equipo: cualquiera los lee, solo el admin los modifica
+    match /productos/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /equipo/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Cupones: solo el admin
+    match /cupones/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Todo lo demás queda cerrado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

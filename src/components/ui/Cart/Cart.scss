@@ -35,6 +35,16 @@
     text-transform: uppercase;
   }
 
+  &__list-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    .cart-item__remove {
+      font-weight: 600;
+    }
+  }
+
   // Carrito vacío
   &--empty {
     display: flex;
@@ -139,9 +149,41 @@
 
   &__unit-price,
   &__qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: #716b65;
     font-family: var(--font-sans);
     font-size: 13px;
+  }
+
+  &__qty-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--color-rule);
+    background: #ffffff;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+
+    &:hover:not(:disabled) {
+      border-color: var(--color-forest);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  &__qty-value {
+    min-width: 18px;
+    color: var(--color-ink);
+    text-align: center;
   }
 
   &__side {
