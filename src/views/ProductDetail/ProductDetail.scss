@@ -193,6 +193,13 @@
     }
   }
 
+  &__added {
+    margin: 14px 0 0;
+    color: var(--color-forest);
+    font-family: var(--font-sans);
+    font-size: 13px;
+  }
+
   // Estados de carga / producto no encontrado
   &__status {
     width: 100%;

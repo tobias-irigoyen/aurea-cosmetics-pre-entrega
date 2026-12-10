@@ -15,16 +15,17 @@ const Footer = () => {
             <h3>Tienda</h3>
             <li><Link to="/">Inicio</Link></li>
             <li><Link to="/productos">Todos los productos</Link></li>
-            <li><Link to="/carrito">Carrito</Link></li>
+            <li><Link to="/carrito-de-compras">Carrito</Link></li>
             <li><Link to="/contacto">Contacto</Link></li>
           </ul>
         </div>
         <div className="col">
           <ul>
             <h3>Empresa</h3>
-            <li><Link to="/">Nuestra historia</Link></li>
+            <li><Link to="/nosotros">Nosotros</Link></li>
             <li><Link to="/">Sostenibilidad</Link></li>
             <li><Link to="/">Prensa</Link></li>
+            <li><Link to="/admin/productos">Administrar</Link></li>
           </ul>
         </div>
         <div className="col assistants-col">

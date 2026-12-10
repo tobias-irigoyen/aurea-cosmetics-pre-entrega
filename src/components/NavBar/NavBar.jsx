@@ -24,6 +24,7 @@ const NavBar = () => {
       <ul className={`navbar-links${menuOpen ? " is-open" : ""}`}>
         <li><Link to="/">Inicio</Link></li>
         <li><Link to="/productos">Productos</Link></li>
+        <li><Link to="/nosotros">Nosotros</Link></li>
         <li><Link to="/contacto">Contacto</Link></li>
         <li className="mobile-extra">
           <a href="#"><Search size={20} /> Buscar</a>

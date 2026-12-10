@@ -1,25 +1,9 @@
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
-import ProductCard from "../../components/ui/products/ProductCard/ProductCard";
+import ItemListContainer from "@/components/ItemListContainer/ItemListContainer";
 import './Home.scss';
 import {ArrowRight} from "lucide-react";
 
 function Home() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch("/data/products.json")
-      .then((response) => response.json())
-      .then((data) => {
-        setProducts(data);
-        setLoading(false);
-      })
-      .catch((error) => {
-        console.error("Error:", error);
-        setLoading(false);
-      });
-  }, []);
   return (
     <>
       <h1 className="sr-only">Inicio</h1>
@@ -38,16 +22,9 @@ function Home() {
             </div>
           </section>
           <section>
-            <span className="top-text">Los más vendidos</span>
-            <h2>Favoritos de la colección</h2>
-            <div className="products-grid">
-              {loading && (
-                <h2 className="loading-products">Cargando productos</h2>
-              )}
-              {products.slice(0, 4).map((product) => (
-                <ProductCard key={product.slug} product={product} />
-              ))}
-            </div>
+            <span className="top-text">Ofertas</span>
+            <h2>Productos en oferta</h2>
+            <ItemListContainer onlyOffers max={4} />
             </section>
       </div>
     </>

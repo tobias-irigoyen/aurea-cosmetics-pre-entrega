@@ -6,12 +6,15 @@ import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import Home from "@/views/Home/Home";
 import CartView from "@/views/Cart/CartView";
 import Products from "@/views/Products/Products";
-import ProductCard from "@/components/ui/products/ProductCard/ProductCard"
 import ProductDetail from "@/views/ProductDetail/ProductDetail";
 import Contact from "@/views/Contact/Contact";
+import About from "@/views/About/About";
+import AdminProducts from "@/views/Admin/AdminProducts";
+import AdminCoupons from "@/views/Admin/AdminCoupons";
 import ProductFormContainer from "@/components/ui/Forms/ProductFormContainer";
 import MainContainer from "@/components/MainContainer/MainContainer";
 import { CartProvider } from "./context/CartContext";
+import { getProductBySlug } from "@/services/products";
 
 import sections from "@/sections/sections.json";
 
@@ -21,28 +24,39 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 function AppContent() {
   const location = useLocation();
+  const [productInfo, setProductInfo] = useState({ slug: null, name: null });
 
-  const [products, setProducts] = useState([]);
+  const isProductDetail = location.pathname.startsWith("/productos/");
+  const slug = isProductDetail ? location.pathname.split("/")[2] : null;
 
+  // Nombre del producto para el encabezado de la sección
   useEffect(() => {
-    fetch("/data/products.json")
-      .then((response) => response.json())
-      .then((data) => setProducts(data))
-      .catch((error) => console.error("Error:", error));
-  }, []);
+    if (!slug) return;
+    let active = true;
+    getProductBySlug(slug)
+      .then((product) => {
+        if (active) setProductInfo({ slug, name: product ? product.name : "Producto" });
+      })
+      .catch(() => {
+        if (active) setProductInfo({ slug, name: "Producto" });
+      });
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  const productName = productInfo.slug === slug ? productInfo.name : null;
 
   let section = sections[location.pathname];
 
-  if (location.pathname.startsWith("/productos/")) {
-    const slug = location.pathname.split("/")[2];
-
-    const product = products.find((product) => product.slug === slug);
-
+  if (isProductDetail) {
     section = {
       currentSection: "Productos",
-      currentProduct: product ? product.name : "Producto",
-      sectionTitle: product ? product.name : "Producto",
+      currentProduct: productName || "Producto",
+      sectionTitle: productName || "Producto",
     };
+  } else if (location.pathname.startsWith("/admin/productos/editar/")) {
+    section = { currentSection: "Administración", sectionTitle: "Editar producto" };
   }
 
   return (
@@ -62,11 +76,15 @@ function AppContent() {
           <Route path="/" element={<Home />} />
           <Route path="/productos" element={<Products />} />
           <Route path="/productos/:slug" element={<ProductDetail />} />
+          <Route path="/nosotros" element={<About />} />
           <Route path="/contacto" element={<Contact />} />
           <Route path="/carrito-de-compras" element={<CartView />} />
+          <Route path="/admin/productos" element={<AdminProducts />} />
+          <Route path="/admin/productos/nuevo" element={<ProductFormContainer />} />
+          <Route path="/admin/productos/editar/:id" element={<ProductFormContainer />} />
+          <Route path="/admin/cupones" element={<AdminCoupons />} />
         </Routes>
       </MainContainer>
-      <ProductFormContainer />
       <Footer />
     </>
   );

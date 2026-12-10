@@ -1,31 +1,50 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
+import { getProductBySlug } from "@/services/products";
+import Spinner from "@/components/ui/Spinner/Spinner";
+import Alert from "@/components/ui/Alert/Alert";
 import "./ProductDetail.scss";
 
 function ProductDetail() {
   const { slug } = useParams();
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [productQty, setProductQty] = useState(0);
+  // Guardamos el resultado junto con el slug pedido: si el slug cambia,
+  // la vista vuelve a "cargando" sin tener que resetear estados en el efecto.
+  const [result, setResult] = useState({ slug: null, product: null, error: null });
+  const [qtyState, setQtyState] = useState({ slug, qty: 0, added: false });
   const { addToCart } = useCart();
 
   useEffect(() => {
-    fetch("/data/products.json")
-      .then((response) => response.json())
-      .then((data) => {
-        setProducts(data);
-        setLoading(false);
-      })
-      .catch((error) => {
-        console.error("Error:", error);
-        setLoading(false);
-      });
-  }, []);
+    let active = true;
 
-  const product = products.find(
-    (product) => product.slug === slug
-  );
+    getProductBySlug(slug)
+      .then((data) => {
+        if (active) setResult({ slug, product: data, error: null });
+      })
+      .catch((err) => {
+        console.error("Error al obtener el producto:", err);
+        if (active) {
+          setResult({
+            slug,
+            product: null,
+            error: "No pudimos cargar el producto. Intentá de nuevo en unos minutos.",
+          });
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  const loading = result.slug !== slug;
+  const { product, error } = result;
+
+  // Si cambia el producto, el contador vuelve a 0
+  const currentQty = qtyState.slug === slug ? qtyState : { slug, qty: 0, added: false };
+  const productQty = currentQty.qty;
+  const added = currentQty.added;
+  const setProductQty = (qty) => setQtyState({ slug, qty, added: false });
 
   const increaseProductsQty = () => {
     if (product && productQty < product.stock) {
@@ -40,11 +59,17 @@ function ProductDetail() {
   };
 
   const handleAddToCart = () => {
+    if (productQty < 1 || productQty > product.stock) return;
     addToCart(product, productQty);
+    setQtyState({ slug, qty: 0, added: true });
   };
 
   if (loading) {
-    return <h1 className="product-detail__status">Cargando producto...</h1>;
+    return <Spinner text="Cargando producto" />;
+  }
+
+  if (error) {
+    return <Alert type="error">{error}</Alert>;
   }
 
   if (!product) {
@@ -101,9 +126,15 @@ function ProductDetail() {
             onClick={handleAddToCart}
             disabled={productQty === 0}
           >
-            Agregar al carrito
+            {product.stock > 0 ? "Agregar al carrito" : "Sin stock"}
           </button>
         </div>
+
+        {added && (
+          <p className="product-detail__added" role="status">
+            Producto agregado al carrito.
+          </p>
+        )}
       </div>
     </section>
   );
